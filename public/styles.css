@@ -1,0 +1,297 @@
+:root {
+  --radius: 12px;
+  --transition: 0.2s;
+}
+
+/* Светлая тема (по умолчанию светлые значения, тёмная переопределяет) */
+:root[data-theme="light"] {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --text: #1c2430;
+  --muted: #6b7684;
+  --accent: #2f6fed;
+  --accent-hover: #255cd1;
+  --danger: #d64545;
+  --border: #e3e7ec;
+  --border-hover: #cdd5df;
+  --box-unchecked: #b9c2cd;
+  --shadow: 0 10px 30px rgba(28, 36, 48, 0.08);
+  --focus-ring: rgba(47, 111, 237, 0.15);
+  --delete-hover-bg: rgba(214, 69, 69, 0.1);
+  --thumb-bg: #ffffff;
+}
+
+/* Тёмная тема (по умолчанию) */
+:root[data-theme="dark"] {
+  --bg: #0d0f13;
+  --surface: #171a21;
+  --text: #f2f4f8;
+  --muted: #8b93a3;
+  --accent: #4d84ff;
+  --accent-hover: #6695ff;
+  --danger: #ff6b6b;
+  --border: #262b36;
+  --border-hover: #39404f;
+  --box-unchecked: #4a5262;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --focus-ring: rgba(77, 132, 255, 0.22);
+  --delete-hover-bg: rgba(255, 107, 107, 0.12);
+  --thumb-bg: #2a3040;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+  transition: background var(--transition), color var(--transition);
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 28px 28px 28px;
+  height: fit-content;
+  transition: background var(--transition);
+}
+
+.app__header { margin-bottom: 24px; }
+
+.app__header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.app__title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app__subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Переключатель темы */
+.theme-toggle {
+  flex: none;
+  position: relative;
+  width: 56px;
+  height: 30px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.theme-toggle:hover { border-color: var(--border-hover); }
+
+.theme-toggle__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--thumb-bg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition);
+}
+
+.theme-toggle__icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.theme-toggle__icon--sun { left: 7px; }
+.theme-toggle__icon--moon { right: 7px; }
+
+:root[data-theme="dark"] .theme-toggle__thumb { transform: translateX(26px); }
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.add-form__input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background var(--transition), color var(--transition);
+}
+
+.add-form__input::placeholder { color: var(--muted); }
+
+.add-form__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.add-form__btn {
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.add-form__btn:hover { background: var(--accent-hover); }
+.add-form__btn:active { transform: translateY(1px); }
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.tasks {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  transition: border-color 0.15s, background var(--transition);
+}
+
+.task:hover { border-color: var(--border-hover); }
+
+.task__label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.task__checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.task__box {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--box-unchecked);
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.task__box::after {
+  content: "";
+  width: 10px;
+  height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translateY(-1px);
+  opacity: 0;
+}
+
+.task__checkbox:checked + .task__box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.task__checkbox:checked + .task__box::after { opacity: 1; }
+
+.task__checkbox:focus-visible + .task__box {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.task__text {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  transition: color 0.15s;
+}
+
+.task--done .task__text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.task__delete {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.task__delete:hover {
+  background: var(--delete-hover-bg);
+  color: var(--danger);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0 12px;
+}
+
+.empty__icon {
+  font-size: 40px;
+  margin: 0 0 8px;
+  color: var(--box-unchecked);
+}
+
+@media (max-width: 480px) {
+  body { padding: 16px 8px; }
+  .app { padding: 24px 16px; border-radius: 12px; }
+  .add-form { flex-direction: column; }
+  .add-form__btn { width: 100%; }
+}
